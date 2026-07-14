@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gate-challenger.local/schemas/result-rationale.schema.json",
+  "title": "ResultRationale",
+  "type": "object",
+  "required": ["run_mode", "rationale_markdown", "critical_risks", "data_gaps"],
+  "additionalProperties": false,
+  "properties": {
+    "run_mode": { "type": "string", "const": "result_rationale" },
+    "rationale_markdown": { "type": "string", "minLength": 120, "maxLength": 4000 },
+    "critical_risks": {
+      "type": "array",
+      "maxItems": 7,
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    },
+    "data_gaps": {
+      "type": "array",
+      "maxItems": 7,
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    }
+  }
+}
